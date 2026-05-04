@@ -3,91 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OnAudience – Pure Data. Tailor-Made Audiences. Global Reach.</title>
+  <title>OnAudience – Data Segments for Global Brands</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
-            brand: {
-              blue:   '#00ACEC',
-              navy:   '#0D1F4E',
-              dark:   '#1E293B',
-              light:  '#F9FAFB',
-              border: '#E2E8F0',
+            oa: {
+              navy:    '#0A1B3D',
+              blue:    '#1A6FD4',
+              sky:     '#00ACEC',
+              light:   '#EEF3FB',
+              border:  '#D9E4F0',
+              muted:   '#6B7A99',
             }
-          },
-          keyframes: {
-            'fade-up': {
-              '0%':   { opacity: '0', transform: 'translateY(20px)' },
-              '100%': { opacity: '1', transform: 'translateY(0)' },
-            }
-          },
-          animation: {
-            'fade-up': 'fade-up 0.6s ease-out both',
           }
         }
       }
     }
   </script>
+
   <style>
     html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; }
 
-    /* Data-viz node animation */
-    .node-pulse { animation: pulse-ring 2.4s ease-in-out infinite; }
-    @keyframes pulse-ring {
-      0%, 100% { opacity: .15; transform: scale(1); }
-      50%       { opacity: .35; transform: scale(1.08); }
+    /* ── Page gradient background ── */
+    .page-bg {
+      background: linear-gradient(160deg, #EEF3FB 0%, #F4F7FC 40%, #FAFBFE 100%);
+    }
+    .section-alt {
+      background: linear-gradient(160deg, #F0F5FF 0%, #F8FAFF 100%);
     }
 
-    /* Stagger helper via CSS custom properties */
-    .stagger-1 { animation-delay: 0.1s; }
-    .stagger-2 { animation-delay: 0.25s; }
-    .stagger-3 { animation-delay: 0.4s; }
+    /* ── Glass bubble ── */
+    .bubble {
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 35% 30%,
+        rgba(255,255,255,0.90) 0%,
+        rgba(140,195,255,0.55) 38%,
+        rgba(60,140,230,0.70) 70%,
+        rgba(30,100,200,0.55) 100%
+      );
+      box-shadow:
+        inset -6px -6px 18px rgba(0,70,180,0.18),
+        inset 4px 4px 12px rgba(255,255,255,0.55),
+        0 12px 40px rgba(30,100,210,0.18);
+      backdrop-filter: blur(2px);
+    }
+    .bubble-sm {
+      background: radial-gradient(
+        circle at 32% 28%,
+        rgba(255,255,255,0.85) 0%,
+        rgba(160,210,255,0.50) 35%,
+        rgba(70,150,240,0.65) 70%,
+        rgba(40,110,210,0.50) 100%
+      );
+      box-shadow:
+        inset -4px -4px 12px rgba(0,60,160,0.15),
+        inset 3px 3px 8px rgba(255,255,255,0.50),
+        0 8px 24px rgba(30,100,210,0.14);
+    }
 
-    /* Partner logo hover */
-    .partner-logo { transition: opacity 0.25s; }
-    .partner-logo:hover { opacity: 1 !important; }
+    /* floating animation */
+    @keyframes float-a { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-12px)} }
+    @keyframes float-b { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-8px)} }
+    @keyframes float-c { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-16px)} }
+    .float-a { animation: float-a 4.5s ease-in-out infinite; }
+    .float-b { animation: float-b 3.8s ease-in-out infinite 0.8s; }
+    .float-c { animation: float-c 5.2s ease-in-out infinite 1.6s; }
+
+    /* card hover */
+    .card-hover { transition: box-shadow .22s, transform .22s; }
+    .card-hover:hover { box-shadow: 0 8px 32px rgba(26,111,212,0.13); transform: translateY(-3px); }
+
+    /* Photo placeholder frame */
+    .photo-frame {
+      background: linear-gradient(145deg, #C8D8EE 0%, #D8E8F8 50%, #B8CCE4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(10,27,61,0.08) 100%);
+    }
   </style>
 </head>
 
-<body class="bg-white text-brand-dark antialiased">
+<body class="text-oa-navy antialiased page-bg">
 
-<!-- ═══════════════════════════════════════════════════════════════
+<!-- ═══════════════════════════════════════════════════════════
      NAVIGATION
-════════════════════════════════════════════════════════════════ -->
-<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-brand-border">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between h-16">
+════════════════════════════════════════════════════════ -->
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-oa-border/60 shadow-sm">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-[68px]">
 
     <!-- Logo -->
-    <a href="#" class="flex items-center gap-2 font-bold text-xl text-brand-navy tracking-tight select-none">
-      <svg class="w-7 h-7 text-brand-blue" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2Zm0 2a8 8 0 1 1 0 16A8 8 0 0 1 12 4Z" opacity=".35"/>
-        <path d="M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" opacity=".6"/>
-      </svg>
-      On<span class="text-brand-blue">Audience</span>
+    <a href="#" class="flex items-center gap-0.5 select-none" aria-label="OnAudience home">
+      <span class="text-2xl font-black text-oa-blue leading-none" style="letter-spacing:-1px">〈</span>
+      <span class="text-xl font-extrabold text-oa-navy tracking-tight">OnAudience</span>
     </a>
 
     <!-- Desktop nav -->
-    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-      <a href="#uvp"        class="hover:text-brand-navy transition-colors">Solutions</a>
-      <a href="#privacy"    class="hover:text-brand-navy transition-colors">Privacy</a>
-      <a href="#team"       class="hover:text-brand-navy transition-colors">About</a>
-      <a href="#testimonials" class="hover:text-brand-navy transition-colors">Clients</a>
-      <a href="#contact"    class="ml-2 px-4 py-2 rounded-lg bg-brand-navy text-white text-sm font-semibold hover:bg-brand-blue transition-colors duration-200">
+    <nav class="hidden md:flex items-center gap-7 text-[13.5px] font-medium text-oa-muted">
+      <a href="#solutions"      class="hover:text-oa-navy transition-colors">Data Solutions</a>
+      <a href="#privacy"        class="hover:text-oa-navy transition-colors">Transparency</a>
+      <a href="#privacy"        class="hover:text-oa-navy transition-colors">Compliance</a>
+      <a href="#team"           class="hover:text-oa-navy transition-colors">About Us</a>
+      <a href="#contact"
+         class="ml-3 px-5 py-2.5 rounded-lg bg-oa-navy text-white text-[13px] font-semibold shadow hover:bg-oa-blue transition-colors duration-200">
         Get Data Audit
       </a>
     </nav>
 
     <!-- Mobile hamburger -->
-    <button id="menu-btn" class="md:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100" aria-label="Open menu">
+    <button id="menu-btn" class="md:hidden p-2 rounded-md text-oa-muted hover:bg-oa-light" aria-label="Open menu">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
       </svg>
@@ -95,605 +133,495 @@
   </div>
 
   <!-- Mobile drawer -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-brand-border bg-white px-6 pb-4 pt-2 space-y-3 text-sm font-medium text-slate-700">
-    <a href="#uvp"          class="block py-1.5 hover:text-brand-navy">Solutions</a>
-    <a href="#privacy"      class="block py-1.5 hover:text-brand-navy">Privacy</a>
-    <a href="#team"         class="block py-1.5 hover:text-brand-navy">About</a>
-    <a href="#testimonials" class="block py-1.5 hover:text-brand-navy">Clients</a>
-    <a href="#contact"      class="block mt-2 px-4 py-2 text-center rounded-lg bg-brand-navy text-white font-semibold hover:bg-brand-blue transition-colors">Get Data Audit</a>
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-oa-border px-6 pb-5 pt-3 space-y-2 text-sm font-medium text-oa-muted">
+    <a href="#solutions" class="block py-1.5 hover:text-oa-navy">Data Solutions</a>
+    <a href="#privacy"   class="block py-1.5 hover:text-oa-navy">Transparency</a>
+    <a href="#privacy"   class="block py-1.5 hover:text-oa-navy">Compliance</a>
+    <a href="#team"      class="block py-1.5 hover:text-oa-navy">About Us</a>
+    <a href="#contact"   class="block mt-2 px-5 py-2.5 text-center rounded-lg bg-oa-navy text-white font-semibold hover:bg-oa-blue transition-colors">Get Data Audit</a>
   </div>
 </header>
 
 
-<!-- ═══════════════════════════════════════════════════════════════
-     1 · HERO
-════════════════════════════════════════════════════════════════ -->
-<section class="relative overflow-hidden bg-white pt-20 pb-16 lg:pt-28 lg:pb-24">
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════ -->
+<section class="relative overflow-hidden pt-20 pb-10 lg:pt-28 lg:pb-16">
 
-  <!-- subtle background grid -->
-  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-    <svg class="absolute inset-0 w-full h-full opacity-[0.03]" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#0D1F4E" stroke-width="1"/>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#grid)"/>
-    </svg>
-  </div>
+  <!-- Soft radial glow in background -->
+  <div class="pointer-events-none absolute right-0 top-0 w-[55%] h-full opacity-40" aria-hidden="true"
+       style="background: radial-gradient(ellipse at 70% 40%, rgba(100,170,255,0.25) 0%, transparent 70%)"></div>
 
-  <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
-    <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-6">
 
       <!-- Left: copy -->
-      <div class="flex-1 max-w-2xl animate-fade-up">
-        <span class="inline-block mb-4 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-blue-50 text-brand-blue border border-blue-100">
-          AdTech &amp; Audience Data
-        </span>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-navy leading-[1.1] tracking-tight">
+      <div class="flex-1 max-w-2xl">
+        <h1 class="text-5xl sm:text-6xl lg:text-[4.2rem] font-black text-oa-navy leading-[1.05] tracking-tight">
           Pure&nbsp;Data.<br/>
-          Tailor&#8209;Made&nbsp;Audiences.<br/>
-          <span class="text-brand-blue">Global&nbsp;Reach.</span>
+          Tailor&#8209;Made<br/>
+          <span class="text-oa-blue">Audiences.</span>
         </h1>
-        <p class="mt-6 text-lg text-slate-500 leading-relaxed max-w-xl">
+        <p class="mt-5 text-base sm:text-lg text-oa-muted leading-relaxed max-w-lg">
           Don't settle for "black box" solutions. We build highly accurate, custom audience segments directly from raw data to fuel your digital campaigns.
         </p>
-        <div class="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 items-start">
           <a href="#contact"
-             class="px-7 py-3.5 rounded-xl bg-brand-navy text-white font-semibold text-sm shadow-md hover:bg-brand-blue hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200">
+             class="px-7 py-3.5 rounded-xl bg-oa-navy text-white font-semibold text-sm shadow-md hover:bg-oa-blue hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200">
             Get Data Audit
           </a>
-          <a href="#uvp"
-             class="flex items-center gap-1.5 text-sm font-medium text-brand-navy hover:text-brand-blue transition-colors">
-            Learn how it works
+          <a href="#solutions"
+             class="flex items-center gap-1.5 px-7 py-3.5 rounded-xl border border-oa-border bg-white/80 text-oa-navy font-semibold text-sm hover:border-oa-blue hover:bg-white hover:-translate-y-0.5 transition-all duration-200 shadow-sm">
+            Explore Quality Standards
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </a>
         </div>
-      </div>
 
-      <!-- Right: abstract data-viz -->
-      <div class="flex-1 w-full max-w-lg lg:max-w-none animate-fade-up stagger-2" aria-hidden="true">
-        <div class="relative mx-auto w-full max-w-md aspect-square">
-          <!-- Outer ring -->
-          <div class="node-pulse absolute inset-0 rounded-full border-2 border-brand-blue/20"></div>
-          <!-- Mid ring -->
-          <div class="node-pulse absolute inset-8 rounded-full border-2 border-brand-navy/15" style="animation-delay:.6s"></div>
-          <!-- Inner ring -->
-          <div class="node-pulse absolute inset-16 rounded-full border-2 border-brand-blue/25" style="animation-delay:1.2s"></div>
-
-          <!-- Central card -->
-          <div class="absolute inset-0 flex items-center justify-center">
-            <div class="bg-white rounded-2xl shadow-xl border border-brand-border p-6 w-52 text-center">
-              <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-3">
-                <svg class="w-6 h-6 text-brand-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-                </svg>
-              </div>
-              <p class="text-2xl font-extrabold text-brand-navy">98.4%</p>
-              <p class="text-xs text-slate-500 mt-1 leading-tight">Audience Match Accuracy</p>
-            </div>
+        <!-- Quick stats -->
+        <div class="mt-10 flex flex-wrap gap-6">
+          <div>
+            <p class="text-2xl font-extrabold text-oa-navy">500M<span class="text-oa-blue">+</span></p>
+            <p class="text-xs text-oa-muted font-medium mt-0.5">Unique Profiles</p>
           </div>
-
-          <!-- Floating stat chips -->
-          <div class="absolute top-6 right-0 bg-white rounded-xl shadow-md border border-brand-border px-3 py-2 text-xs font-semibold text-brand-navy">
-            <span class="text-brand-blue font-bold text-sm">500M+</span><br/>Unique Profiles
+          <div class="w-px bg-oa-border"></div>
+          <div>
+            <p class="text-2xl font-extrabold text-oa-navy">70<span class="text-oa-blue">+</span></p>
+            <p class="text-xs text-oa-muted font-medium mt-0.5">Markets Covered</p>
           </div>
-          <div class="absolute bottom-8 left-0 bg-white rounded-xl shadow-md border border-brand-border px-3 py-2 text-xs font-semibold text-brand-navy">
-            <span class="text-brand-blue font-bold text-sm">70+</span><br/>Markets
-          </div>
-          <div class="absolute bottom-2 right-8 bg-white rounded-xl shadow-md border border-brand-border px-3 py-2 text-xs font-semibold text-brand-navy">
-            <span class="text-brand-blue font-bold text-sm">GDPR</span><br/>Compliant
+          <div class="w-px bg-oa-border"></div>
+          <div>
+            <p class="text-2xl font-extrabold text-oa-navy">98.4<span class="text-oa-blue">%</span></p>
+            <p class="text-xs text-oa-muted font-medium mt-0.5">Match Accuracy</p>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- Trust bar -->
-    <div class="mt-16 pt-10 border-t border-brand-border">
-      <p class="text-center text-xs font-semibold tracking-widest uppercase text-slate-400 mb-6">Trusted by leading platforms</p>
-      <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
-        <!-- Logo pills – low opacity, full-opacity on hover -->
-        <span class="partner-logo opacity-30 font-bold text-xl text-brand-navy tracking-tight select-none">The Trade Desk</span>
-        <span class="partner-logo opacity-30 font-bold text-xl text-[#FF9900] tracking-tight select-none">amazon ads</span>
-        <span class="partner-logo opacity-30 font-bold text-xl text-brand-navy tracking-tight select-none">PubMatic</span>
-        <span class="partner-logo opacity-30 font-bold text-xl text-brand-navy tracking-tight select-none">eyeota</span>
-      </div>
-    </div>
-  </div>
-</section>
+      <!-- Right: bubble visualization -->
+      <div class="flex-shrink-0 w-full max-w-sm lg:max-w-[420px] flex items-center justify-center" aria-hidden="true">
+        <div class="relative w-80 h-80 lg:w-[400px] lg:h-[400px]">
 
+          <!-- Main large bubble -->
+          <div class="bubble float-a absolute"
+               style="width:200px;height:200px;top:50%;left:50%;transform:translate(-50%,-54%)"></div>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     2 · UNIQUE VALUE PROPOSITION
-════════════════════════════════════════════════════════════════ -->
-<section id="uvp" class="bg-brand-light py-20 lg:py-28">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+          <!-- Medium bubble top-right -->
+          <div class="bubble bubble-sm float-b absolute"
+               style="width:110px;height:110px;top:4%;right:6%"></div>
 
-    <div class="text-center max-w-2xl mx-auto mb-14">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy leading-tight">
-        Why Settle for Pre-Packaged?<br/>
-        <span class="text-brand-blue">Get Data Sourced Your Way.</span>
-      </h2>
-    </div>
+          <!-- Small bubble bottom-left -->
+          <div class="bubble bubble-sm float-c absolute"
+               style="width:72px;height:72px;bottom:14%;left:8%"></div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Tiny bubble top-left -->
+          <div class="bubble bubble-sm float-a absolute"
+               style="width:44px;height:44px;top:18%;left:14%;animation-delay:1s"></div>
 
-      <!-- Card 1 -->
-      <div class="group bg-white rounded-2xl border border-brand-border p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-250">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-brand-blue transition-colors duration-250">
-          <svg class="w-6 h-6 text-brand-blue group-hover:text-white transition-colors duration-250" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-          </svg>
-        </div>
-        <h3 class="text-lg font-bold text-brand-navy mb-2">Built from Raw Data</h3>
-        <p class="text-slate-500 text-sm leading-relaxed">
-          We don't just map existing data. We create custom segments directly from raw data streams, giving you absolute precision and insight into user intent.
-        </p>
-      </div>
+          <!-- Tiny bubble bottom-right -->
+          <div class="bubble bubble-sm float-b absolute"
+               style="width:36px;height:36px;bottom:8%;right:16%;animation-delay:2s"></div>
 
-      <!-- Card 2 -->
-      <div class="group bg-white rounded-2xl border border-brand-border p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-250">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-brand-blue transition-colors duration-250">
-          <svg class="w-6 h-6 text-brand-blue group-hover:text-white transition-colors duration-250" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3"/><path d="M22 12h-4M6 12H2M12 2v4M12 18v4M19.07 4.93l-2.83 2.83M7.76 16.24l-2.83 2.83M19.07 19.07l-2.83-2.83M7.76 7.76 4.93 4.93"/>
-          </svg>
-        </div>
-        <h3 class="text-lg font-bold text-brand-navy mb-2">100% Tailor-Made</h3>
-        <p class="text-slate-500 text-sm leading-relaxed">
-          Forget off-the-shelf packages. Tell us who you want to reach, and we will build a unique audience segment matched specifically to your campaign KPIs.
-        </p>
-      </div>
+          <!-- Medium-small bubble bottom-center -->
+          <div class="bubble bubble-sm float-c absolute"
+               style="width:80px;height:80px;bottom:4%;left:42%;animation-delay:0.5s"></div>
 
-      <!-- Card 3 -->
-      <div class="group bg-white rounded-2xl border border-brand-border p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-250">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-brand-blue transition-colors duration-250">
-          <svg class="w-6 h-6 text-brand-blue group-hover:text-white transition-colors duration-250" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M3 15a4 4 0 0 0 4 4h9a5 5 0 0 0 1.8-9.65A7 7 0 0 0 5.2 9.5 4 4 0 0 0 3 15Z"/>
-          </svg>
-        </div>
-        <h3 class="text-lg font-bold text-brand-navy mb-2">Powering the AdTech Giants</h3>
-        <p class="text-slate-500 text-sm leading-relaxed">
-          Our robust backend technology and cloud infrastructure silently power the solutions of the biggest global players in the data market.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════════════════════════
-     3 · TRUST, TRANSPARENCY & PRIVACY
-════════════════════════════════════════════════════════════════ -->
-<section id="privacy" class="bg-white py-20 lg:py-28">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <div class="flex flex-col lg:flex-row items-start gap-12 lg:gap-20">
-
-      <!-- Left: copy + badges -->
-      <div class="flex-1 max-w-xl">
-        <span class="inline-block mb-4 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-blue-50 text-brand-blue border border-blue-100">
-          Privacy by Design
-        </span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy leading-tight mb-5">
-          Verified Context.<br/>Uncompromised Brand Safety.
-        </h2>
-        <p class="text-slate-500 leading-relaxed text-sm sm:text-base">
-          Transparency is at the core of our operations. We maintain strict data hygiene, process information on our own secure servers, and conduct regular audits. Our data is fully anonymized at the source level, ensuring compliance without sacrificing performance.
-        </p>
-
-        <!-- Compliance badges -->
-        <div class="mt-8 flex flex-wrap gap-3">
-          <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy bg-brand-light">
-            <svg class="w-3.5 h-3.5 text-brand-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
-            GDPR Compliant
-          </span>
-          <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy bg-brand-light">
-            <svg class="w-3.5 h-3.5 text-brand-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
-            CCPA
-          </span>
-          <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy bg-brand-light">
-            <svg class="w-3.5 h-3.5 text-brand-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
-            IAB TCF
-          </span>
-          <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-brand-border text-xs font-semibold text-brand-navy bg-brand-light">
-            <svg class="w-3.5 h-3.5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1a.75.75 0 0 1 .67.415l2.09 4.23 4.666.679a.75.75 0 0 1 .416 1.279l-3.376 3.29.797 4.647a.75.75 0 0 1-1.088.79L10 14.347l-4.175 2.194a.75.75 0 0 1-1.088-.791l.797-4.647-3.376-3.29a.75.75 0 0 1 .416-1.278l4.666-.68L9.33 1.416A.75.75 0 0 1 10 1Z" clip-rule="evenodd"/></svg>
-            IAB Gold Standard
-          </span>
-        </div>
-      </div>
-
-      <!-- Right: 3-step infographic -->
-      <div class="flex-1 w-full">
-        <div class="space-y-5">
-
-          <!-- Step 1 -->
-          <div class="flex items-start gap-5 p-6 rounded-2xl bg-brand-light border border-brand-border hover:border-brand-blue/30 hover:shadow-md transition-all duration-250 group">
-            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-blue/10 flex items-center justify-center group-hover:bg-brand-blue transition-colors duration-250">
-              <svg class="w-5 h-5 text-brand-blue group-hover:text-white transition-colors duration-250" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <!-- DATA card floating over bubbles -->
+          <div class="absolute top-3 left-3 bg-white/95 rounded-2xl shadow-xl border border-oa-border/60 px-4 py-3 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-oa-light flex items-center justify-center flex-shrink-0">
+              <svg class="w-4 h-4 text-oa-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
               </svg>
             </div>
             <div>
-              <div class="flex items-center gap-2 mb-1">
-                <span class="text-xs font-bold tracking-widest uppercase text-brand-blue">Step 01</span>
-              </div>
-              <h4 class="font-bold text-brand-navy mb-1">Privacy First</h4>
-              <p class="text-sm text-slate-500">100% anonymization at the source level, before any data leaves the origin environment.</p>
+              <p class="text-[11px] font-bold text-oa-navy leading-tight">GDPR Compliant</p>
+              <p class="text-[10px] text-oa-muted">Privacy by Design</p>
             </div>
           </div>
 
-          <!-- Step 2 -->
-          <div class="flex items-start gap-5 p-6 rounded-2xl bg-brand-light border border-brand-border hover:border-brand-blue/30 hover:shadow-md transition-all duration-250 group">
-            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-blue/10 flex items-center justify-center group-hover:bg-brand-blue transition-colors duration-250">
-              <svg class="w-5 h-5 text-brand-blue group-hover:text-white transition-colors duration-250" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="flex items-center gap-2 mb-1">
-                <span class="text-xs font-bold tracking-widest uppercase text-brand-blue">Step 02</span>
-              </div>
-              <h4 class="font-bold text-brand-navy mb-1">Quality Check</h4>
-              <p class="text-sm text-slate-500">Continuous automated and human verification ensures only high-signal data reaches your campaigns.</p>
-            </div>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="flex items-start gap-5 p-6 rounded-2xl bg-brand-light border border-brand-border hover:border-brand-blue/30 hover:shadow-md transition-all duration-250 group">
-            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-brand-blue/10 flex items-center justify-center group-hover:bg-brand-blue transition-colors duration-250">
-              <svg class="w-5 h-5 text-brand-blue group-hover:text-white transition-colors duration-250" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5"/>
-              </svg>
-            </div>
-            <div>
-              <div class="flex items-center gap-2 mb-1">
-                <span class="text-xs font-bold tracking-widest uppercase text-brand-blue">Step 03</span>
-              </div>
-              <h4 class="font-bold text-brand-navy mb-1">Full Transparency</h4>
-              <p class="text-sm text-slate-500">Complete insights into data origin, freshness, and lineage — no black boxes, ever.</p>
-            </div>
+          <!-- Accuracy chip -->
+          <div class="absolute bottom-6 right-0 bg-oa-navy text-white rounded-xl shadow-xl px-4 py-2.5 text-center">
+            <p class="text-xl font-black leading-none">98.4%</p>
+            <p class="text-[10px] font-medium opacity-70 mt-0.5">Match Accuracy</p>
           </div>
 
         </div>
       </div>
     </div>
   </div>
-</section>
 
-
-<!-- ═══════════════════════════════════════════════════════════════
-     4 · THE HUMAN ELEMENT
-════════════════════════════════════════════════════════════════ -->
-<section id="team" class="bg-blue-50 py-20 lg:py-28">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <div class="bg-white rounded-3xl border border-blue-100 shadow-sm overflow-hidden">
-      <div class="flex flex-col lg:flex-row">
-
-        <!-- Photo placeholder -->
-        <div class="flex-shrink-0 lg:w-72 bg-gradient-to-br from-slate-100 to-blue-50 flex items-center justify-center p-10 lg:p-0">
-          <div class="w-40 h-40 lg:w-full lg:h-full min-h-[240px] flex items-center justify-center">
-            <div class="w-36 h-36 rounded-full bg-slate-200 flex items-center justify-center shadow-inner">
-              <svg class="w-16 h-16 text-slate-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- Content -->
-        <div class="flex-1 p-8 lg:p-12">
-          <span class="inline-block mb-4 px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase bg-blue-50 text-brand-blue border border-blue-100">
-            Expert-Led Intelligence
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy leading-tight mb-5">
-            Trust People, Not Just Algorithms.
-          </h2>
-          <p class="text-slate-500 leading-relaxed text-sm sm:text-base mb-8">
-            In a world dominated by automated black boxes, we prioritize human oversight. Every custom segment is curated, audited, and optimized by our specialized Data Science team. We know our data is clean because our experts actively manage its origin.
-          </p>
-
-          <!-- Quote -->
-          <blockquote class="relative border-l-4 border-brand-blue pl-5">
-            <svg class="absolute -top-2 -left-1 w-6 h-6 text-brand-blue/20" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-            </svg>
-            <p class="italic text-brand-navy font-medium text-sm sm:text-base leading-relaxed">
-              "We translate raw user signals into verified, high-performing segments you can trust."
-            </p>
-            <footer class="mt-2 text-xs text-slate-400 font-semibold tracking-wide uppercase">
-              — Head of Data Science, OnAudience
-            </footer>
-          </blockquote>
-
-          <!-- Stats row -->
-          <div class="mt-8 grid grid-cols-3 gap-4 pt-6 border-t border-brand-border">
-            <div>
-              <p class="text-2xl font-extrabold text-brand-navy">12+</p>
-              <p class="text-xs text-slate-500 mt-0.5">Years of Data Expertise</p>
-            </div>
-            <div>
-              <p class="text-2xl font-extrabold text-brand-navy">30+</p>
-              <p class="text-xs text-slate-500 mt-0.5">Data Scientists</p>
-            </div>
-            <div>
-              <p class="text-2xl font-extrabold text-brand-navy">500M+</p>
-              <p class="text-xs text-slate-500 mt-0.5">Unique Profiles</p>
-            </div>
-          </div>
-        </div>
-
+  <!-- Partner logos bar -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 mt-14 pt-10 border-t border-oa-border/50">
+    <p class="text-center text-[11px] font-semibold tracking-[0.18em] uppercase text-oa-muted/60 mb-7">Trusted by leading platforms</p>
+    <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
+      <div class="opacity-40 hover:opacity-80 transition-opacity cursor-default flex items-center gap-2">
+        <svg class="w-5 h-5 text-oa-navy" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="white" d="M7 9h10v2H7zm0 4h7v2H7z"/></svg>
+        <span class="font-bold text-sm text-oa-navy tracking-tight">The Trade Desk</span>
+      </div>
+      <div class="opacity-40 hover:opacity-80 transition-opacity cursor-default flex items-center gap-2">
+        <svg class="w-5 h-5 text-[#FF9900]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+        <span class="font-bold text-sm text-oa-navy tracking-tight">Amazon Ads</span>
+      </div>
+      <div class="opacity-40 hover:opacity-80 transition-opacity cursor-default flex items-center gap-1.5">
+        <svg class="w-5 h-5" viewBox="0 0 23 23" fill="none">
+          <rect x="1" y="1" width="10" height="10" fill="#F25022"/>
+          <rect x="12" y="1" width="10" height="10" fill="#7FBA00"/>
+          <rect x="1" y="12" width="10" height="10" fill="#00A4EF"/>
+          <rect x="12" y="12" width="10" height="10" fill="#FFB900"/>
+        </svg>
+        <span class="font-bold text-sm text-oa-navy tracking-tight">Microsoft Advertising</span>
+      </div>
+      <div class="opacity-40 hover:opacity-80 transition-opacity cursor-default">
+        <span class="font-black text-sm text-oa-navy tracking-tight">PubMatic</span>
+      </div>
+      <div class="opacity-40 hover:opacity-80 transition-opacity cursor-default">
+        <span class="font-black text-sm text-oa-navy tracking-tight">eyeota</span>
       </div>
     </div>
   </div>
 </section>
 
 
-<!-- ═══════════════════════════════════════════════════════════════
-     5 · TESTIMONIALS
-════════════════════════════════════════════════════════════════ -->
-<section id="testimonials" class="bg-brand-light py-20 lg:py-28">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+<!-- PATH TO PURE DATA -->
+<section id="solutions" class="py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <h2 class="text-3xl sm:text-4xl font-black text-oa-navy leading-tight max-w-xs">
+        The Path to<br/><span class="text-oa-blue">Pure Data</span>
+      </h2>
+      <p class="text-sm text-oa-muted max-w-sm leading-relaxed">
+        Every segment we deliver follows a rigorous, three-stage quality pipeline — from raw signal to verified audience.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="card-hover bg-white rounded-2xl border border-oa-border p-7 relative overflow-hidden">
+        <span class="absolute top-5 right-6 text-[72px] font-black text-oa-light leading-none select-none">1</span>
+        <div class="w-11 h-11 rounded-xl bg-oa-light flex items-center justify-center mb-5">
+          <svg class="w-5 h-5 text-oa-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-oa-navy text-base mb-2">Privacy First.</h3>
+        <p class="text-sm text-oa-muted leading-relaxed">100% anonymization at the source level, before any data leaves the origin environment.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl border border-oa-border p-7 relative overflow-hidden">
+        <span class="absolute top-5 right-6 text-[72px] font-black text-oa-light leading-none select-none">2</span>
+        <div class="w-11 h-11 rounded-xl bg-oa-light flex items-center justify-center mb-5">
+          <svg class="w-5 h-5 text-oa-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-oa-navy text-base mb-2">Quality Check.</h3>
+        <p class="text-sm text-oa-muted leading-relaxed">Continuous automated and human verification by our Data Science team ensures only high-signal data advances.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl border border-oa-border p-7 relative overflow-hidden">
+        <span class="absolute top-5 right-6 text-[72px] font-black text-oa-light leading-none select-none">3</span>
+        <div class="w-11 h-11 rounded-xl bg-oa-light flex items-center justify-center mb-5">
+          <svg class="w-5 h-5 text-oa-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5"/>
+          </svg>
+        </div>
+        <h3 class="font-bold text-oa-navy text-base mb-2">Full Transparency.</h3>
+        <p class="text-sm text-oa-muted leading-relaxed">Complete insights into data origin, freshness, and lineage — no black boxes, ever.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <div class="text-center max-w-xl mx-auto mb-12">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy">
-        Don't Just Take Our Word for It.
+
+<!-- UVP -->
+<section class="section-alt py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-block mb-3 px-3 py-1 rounded-full text-[11px] font-semibold tracking-widest uppercase bg-white text-oa-blue border border-oa-border">Why OnAudience</span>
+      <h2 class="text-3xl sm:text-4xl font-black text-oa-navy leading-tight">
+        Why Settle for Pre-Packaged?<br/>
+        <span class="text-oa-blue">Get Data Sourced Your Way.</span>
       </h2>
     </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
-
-      <!-- Testimonial 1 -->
-      <div class="bg-white rounded-2xl border border-brand-border p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-250">
-        <div class="flex gap-1 mb-5">
-          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
-          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
-          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
-          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
-          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
-        </div>
-        <blockquote>
-          <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
-            "What we value most in our cooperation with OnAudience is a combination of good technological products with a totally personal approach for our business needs."
-          </p>
-          <footer class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 font-bold text-sm flex-shrink-0">MD</div>
-            <div>
-              <p class="text-sm font-semibold text-brand-navy">Marketing Director</p>
-              <p class="text-xs text-slate-400">Leading Digital Agency</p>
-            </div>
-          </footer>
-        </blockquote>
-      </div>
-
-      <!-- Testimonial 2 -->
-      <div class="bg-white rounded-2xl border border-brand-border p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-250">
-        <div class="flex gap-1 mb-5">
-          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
-          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
-          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
-          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
-          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
-        </div>
-        <blockquote>
-          <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
-            "With a robust set of user profiles, our partnership with OnAudience will help brands create effective campaigns to target, reach and connect with consumers."
-          </p>
-          <footer class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-slate-200 flex items-center justify-center text-slate-400 font-bold text-sm flex-shrink-0">VP</div>
-            <div>
-              <p class="text-sm font-semibold text-brand-navy">VP of Operations</p>
-              <p class="text-xs text-slate-400">Global Technology Partner</p>
-            </div>
-          </footer>
-        </blockquote>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════════════════════════
-     6 · CONTACT / LEAD GENERATION
-════════════════════════════════════════════════════════════════ -->
-<section id="contact" class="bg-white py-20 lg:py-28">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8">
-
-    <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
-
-      <!-- Left: form -->
-      <div class="flex-1 w-full">
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-navy leading-tight mb-3">
-          Ready for True Data Transparency?
-        </h2>
-        <p class="text-slate-500 text-sm sm:text-base mb-8 leading-relaxed">
-          Request a custom data audit or tell us about the audience you need to build.
-        </p>
-
-        <form class="space-y-4" novalidate>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="name" class="block text-xs font-semibold text-slate-600 mb-1.5">Full Name <span class="text-red-400">*</span></label>
-              <input id="name" type="text" autocomplete="name" required
-                class="w-full px-4 py-3 rounded-xl border border-brand-border text-sm text-brand-dark placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all duration-200"
-                placeholder="Jane Smith" />
-            </div>
-            <div>
-              <label for="email" class="block text-xs font-semibold text-slate-600 mb-1.5">Business Email <span class="text-red-400">*</span></label>
-              <input id="email" type="email" autocomplete="email" required
-                class="w-full px-4 py-3 rounded-xl border border-brand-border text-sm text-brand-dark placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all duration-200"
-                placeholder="jane@company.com" />
-            </div>
-          </div>
-
-          <div>
-            <label for="company" class="block text-xs font-semibold text-slate-600 mb-1.5">Company <span class="text-red-400">*</span></label>
-            <input id="company" type="text" autocomplete="organization" required
-              class="w-full px-4 py-3 rounded-xl border border-brand-border text-sm text-brand-dark placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all duration-200"
-              placeholder="Acme Corporation" />
-          </div>
-
-          <div>
-            <label for="audience" class="block text-xs font-semibold text-slate-600 mb-1.5">Tell us about your target audience</label>
-            <textarea id="audience" rows="4"
-              class="w-full px-4 py-3 rounded-xl border border-brand-border text-sm text-brand-dark placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all duration-200 resize-none"
-              placeholder="Describe your ideal audience segment, campaign goals, target markets…"></textarea>
-          </div>
-
-          <!-- Submit + trust -->
-          <div class="pt-1">
-            <button type="submit"
-              class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-navy text-white font-semibold text-sm shadow-md hover:bg-brand-blue hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-blue/40">
-              Request a Tailored Data Plan
-            </button>
-            <!-- Trust micro-badges -->
-            <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-400 font-medium">
-              <span class="flex items-center gap-1">
-                <svg class="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
-                100% Privacy Safe
-              </span>
-              <span class="flex items-center gap-1">
-                <svg class="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
-                GDPR &amp; CCPA Compliant
-              </span>
-              <span class="flex items-center gap-1">
-                <svg class="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0-10.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.764c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.764h-.152c-3.196 0-6.1-1.249-8.25-3.286Zm0 13.036h.008v.008H12v-.008Z"/></svg>
-                Secure Data Submission
-              </span>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <!-- Right: copy + badges -->
-      <div class="flex-1 max-w-sm w-full lg:pt-14">
-        <div class="bg-brand-light rounded-2xl border border-brand-border p-8 space-y-6">
-
-          <div class="flex items-start gap-4">
-            <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
-              <svg class="w-5 h-5 text-brand-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3"/>
-              </svg>
-            </div>
-            <div>
-              <h4 class="font-bold text-brand-navy text-sm mb-1">Free Data Audit</h4>
-              <p class="text-xs text-slate-500 leading-relaxed">We analyse your current audience setup and identify gaps at no cost.</p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4">
-            <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
-              <svg class="w-5 h-5 text-brand-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>
-              </svg>
-            </div>
-            <div>
-              <h4 class="font-bold text-brand-navy text-sm mb-1">Dedicated Data Expert</h4>
-              <p class="text-xs text-slate-500 leading-relaxed">You get a named specialist who understands your business — not a ticket queue.</p>
-            </div>
-          </div>
-
-          <div class="flex items-start gap-4">
-            <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
-              <svg class="w-5 h-5 text-brand-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-              </svg>
-            </div>
-            <div>
-              <h4 class="font-bold text-brand-navy text-sm mb-1">48-Hour Response</h4>
-              <p class="text-xs text-slate-500 leading-relaxed">We reply with a tailored proposal within two business days, guaranteed.</p>
-            </div>
-          </div>
-
-          <div class="pt-4 border-t border-brand-border">
-            <p class="text-xs text-slate-400 leading-relaxed">
-              By submitting this form you agree to our <a href="#" class="underline hover:text-brand-blue">Privacy Policy</a>. We never sell or share your contact information.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════════════════════════
-     FOOTER
-════════════════════════════════════════════════════════════════ -->
-<footer class="bg-brand-navy text-slate-400 py-12">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row justify-between gap-8">
-
-      <!-- Brand -->
-      <div class="max-w-xs">
-        <a href="#" class="flex items-center gap-2 font-bold text-xl text-white tracking-tight mb-3">
-          <svg class="w-6 h-6 text-brand-blue" fill="currentColor" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2Zm0 2a8 8 0 1 1 0 16A8 8 0 0 1 12 4Z" opacity=".35"/>
-            <path d="M12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" opacity=".6"/>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="card-hover bg-white rounded-2xl border border-oa-border p-8 group">
+        <div class="w-12 h-12 rounded-2xl bg-oa-light flex items-center justify-center mb-6 group-hover:bg-oa-blue transition-colors duration-200">
+          <svg class="w-6 h-6 text-oa-blue group-hover:text-white transition-colors duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
           </svg>
-          On<span class="text-brand-blue">Audience</span>
+        </div>
+        <h3 class="text-base font-bold text-oa-navy mb-2">Built from Raw Data</h3>
+        <p class="text-sm text-oa-muted leading-relaxed">We don't just map existing data. We create custom segments directly from raw data streams, giving you absolute precision and insight into user intent.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl border border-oa-border p-8 group">
+        <div class="w-12 h-12 rounded-2xl bg-oa-light flex items-center justify-center mb-6 group-hover:bg-oa-blue transition-colors duration-200">
+          <svg class="w-6 h-6 text-oa-blue group-hover:text-white transition-colors duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"/><path d="M22 12h-4M6 12H2M12 2v4M12 18v4M19.07 4.93l-2.83 2.83M7.76 16.24l-2.83 2.83M19.07 19.07l-2.83-2.83M7.76 7.76 4.93 4.93"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-oa-navy mb-2">100% Tailor-Made</h3>
+        <p class="text-sm text-oa-muted leading-relaxed">Forget off-the-shelf packages. Tell us who you want to reach, and we will build a unique audience segment matched specifically to your campaign KPIs.</p>
+      </div>
+      <div class="card-hover bg-white rounded-2xl border border-oa-border p-8 group">
+        <div class="w-12 h-12 rounded-2xl bg-oa-light flex items-center justify-center mb-6 group-hover:bg-oa-blue transition-colors duration-200">
+          <svg class="w-6 h-6 text-oa-blue group-hover:text-white transition-colors duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 15a4 4 0 0 0 4 4h9a5 5 0 0 0 1.8-9.65A7 7 0 0 0 5.2 9.5 4 4 0 0 0 3 15Z"/>
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-oa-navy mb-2">Powering AdTech Giants</h3>
+        <p class="text-sm text-oa-muted leading-relaxed">Our robust backend technology and cloud infrastructure silently power the solutions of the biggest global players in the data market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- EXPERT + PRIVACY -->
+<section id="team" class="py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+
+      <div class="card-hover bg-white rounded-3xl border border-oa-border overflow-hidden flex flex-col sm:flex-row min-h-[320px]">
+        <div class="photo-frame sm:w-56 flex-shrink-0 min-h-[240px] sm:min-h-0 flex items-end justify-center">
+          <div class="relative w-full h-full flex flex-col items-center justify-end pb-4">
+            <div class="absolute top-8 left-1/2 -translate-x-1/2">
+              <div class="w-16 h-16 rounded-full bg-gradient-to-b from-[#B8C8D8] to-[#96ACBF] shadow-inner"></div>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-28"
+                 style="background: linear-gradient(180deg, #A4B8CC 0%, #8AA0B8 100%); clip-path: ellipse(55% 100% at 50% 100%)"></div>
+            <div class="absolute bottom-3 left-0 right-0 flex justify-center z-10">
+              <span class="text-[10px] font-semibold text-white/70 bg-oa-navy/30 rounded-full px-2.5 py-0.5 backdrop-blur-sm">[Photo placeholder]</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex-1 p-7 flex flex-col justify-center">
+          <span class="inline-block mb-3 px-2.5 py-1 rounded-full text-[10px] font-semibold tracking-widest uppercase bg-oa-light text-oa-blue border border-oa-border">Expert-Led Intelligence</span>
+          <h3 class="text-xl font-black text-oa-navy leading-snug mb-3">Trust People,<br/>Not Just Algorithms.</h3>
+          <p class="text-sm text-oa-muted leading-relaxed mb-5">In a world dominated by automated black boxes, we prioritize human oversight. Every custom segment is curated, audited, and optimized by our Data Science team.</p>
+          <blockquote class="border-l-4 border-oa-blue pl-4">
+            <p class="text-sm italic text-oa-navy/80 leading-relaxed">"We translate raw user signals into verified, high-performing segments you can trust."</p>
+            <footer class="mt-1.5 text-[11px] font-semibold text-oa-muted uppercase tracking-wide">— Head of Data Science</footer>
+          </blockquote>
+        </div>
+      </div>
+
+      <div id="privacy" class="flex flex-col gap-5">
+        <div class="card-hover bg-white rounded-3xl border border-oa-border p-7 flex-1">
+          <h3 class="text-xl font-black text-oa-navy mb-2">Verified Context.<br/>Uncompromised Brand Safety.</h3>
+          <p class="text-sm text-oa-muted leading-relaxed mb-5">Transparency is at the core of our operations. We maintain strict data hygiene, process information on our own secure servers, and conduct regular audits. Our data is fully anonymized at the source level.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-oa-border bg-oa-light text-xs font-semibold text-oa-navy">
+              <svg class="w-3.5 h-3.5 text-oa-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
+              GDPR Compliant
+            </span>
+            <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-oa-border bg-oa-light text-xs font-semibold text-oa-navy">
+              <svg class="w-3.5 h-3.5 text-oa-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
+              CCPA
+            </span>
+            <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-oa-border bg-oa-light text-xs font-semibold text-oa-navy">
+              <svg class="w-3.5 h-3.5 text-oa-blue" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
+              IAB TCF
+            </span>
+            <span class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-oa-border bg-oa-light text-xs font-semibold text-oa-navy">
+              <svg class="w-3.5 h-3.5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1a.75.75 0 0 1 .67.415l2.09 4.23 4.666.679a.75.75 0 0 1 .416 1.279l-3.376 3.29.797 4.647a.75.75 0 0 1-1.088.79L10 14.347l-4.175 2.194a.75.75 0 0 1-1.088-.791l.797-4.647-3.376-3.29a.75.75 0 0 1 .416-1.278l4.666-.68L9.33 1.416A.75.75 0 0 1 10 1Z" clip-rule="evenodd"/></svg>
+              IAB Gold Standard
+            </span>
+          </div>
+        </div>
+        <div class="card-hover bg-oa-navy rounded-3xl p-7 text-white">
+          <div class="grid grid-cols-3 gap-4">
+            <div class="text-center">
+              <p class="text-3xl font-black text-oa-sky">12<span class="text-lg">+</span></p>
+              <p class="text-[11px] text-white/60 mt-1 leading-tight">Years<br/>Expertise</p>
+            </div>
+            <div class="text-center border-x border-white/10">
+              <p class="text-3xl font-black text-oa-sky">30<span class="text-lg">+</span></p>
+              <p class="text-[11px] text-white/60 mt-1 leading-tight">Data<br/>Scientists</p>
+            </div>
+            <div class="text-center">
+              <p class="text-3xl font-black text-oa-sky">500<span class="text-lg">M+</span></p>
+              <p class="text-[11px] text-white/60 mt-1 leading-tight">Unique<br/>Profiles</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section class="section-alt py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <h2 class="text-3xl sm:text-4xl font-black text-oa-navy">Don't Just Take Our Word for It.</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+      <div class="card-hover bg-white rounded-2xl border border-oa-border p-8">
+        <div class="flex gap-1 mb-5">
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+        </div>
+        <p class="text-sm text-oa-navy/80 italic leading-relaxed mb-6">"What we value most in our cooperation with OnAudience is a combination of good technological products with a totally personal approach for our business needs."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-slate-300 to-slate-400 flex items-center justify-center flex-shrink-0" title="[Photo placeholder]">
+            <svg class="w-6 h-6 text-white/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12Zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8Z"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-oa-navy">Marketing Director</p>
+            <p class="text-xs text-oa-muted">Leading Digital Agency</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-hover bg-white rounded-2xl border border-oa-border p-8">
+        <div class="flex gap-1 mb-5">
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+        </div>
+        <p class="text-sm text-oa-navy/80 italic leading-relaxed mb-6">"With a robust set of user profiles, our partnership with OnAudience will help brands create effective campaigns to target, reach and connect with consumers."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-slate-300 to-slate-400 flex items-center justify-center flex-shrink-0" title="[Photo placeholder]">
+            <svg class="w-6 h-6 text-white/80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12Zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8Z"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-bold text-oa-navy">VP of Operations</p>
+            <p class="text-xs text-oa-muted">Global Technology Partner</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 lg:py-28">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="bg-white rounded-3xl border border-oa-border shadow-sm overflow-hidden">
+      <div class="flex flex-col lg:flex-row">
+        <div class="flex-1 p-8 lg:p-12">
+          <span class="inline-block mb-4 px-3 py-1 rounded-full text-[11px] font-semibold tracking-widest uppercase bg-oa-light text-oa-blue border border-oa-border">Get Started</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-oa-navy leading-tight mb-2">Ready for True Data Transparency?</h2>
+          <p class="text-sm text-oa-muted mb-8 leading-relaxed">Request a custom data audit or tell us about the audience you need to build.</p>
+          <form class="space-y-4" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="name" class="block text-xs font-semibold text-oa-navy mb-1.5">Full Name <span class="text-red-400">*</span></label>
+                <input id="name" type="text" autocomplete="name" required class="w-full px-4 py-3 rounded-xl border border-oa-border bg-oa-light/50 text-sm text-oa-navy placeholder-oa-muted/50 focus:outline-none focus:ring-2 focus:ring-oa-blue/30 focus:border-oa-blue focus:bg-white transition-all duration-200" placeholder="Jane Smith" />
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-semibold text-oa-navy mb-1.5">Business Email <span class="text-red-400">*</span></label>
+                <input id="email" type="email" autocomplete="email" required class="w-full px-4 py-3 rounded-xl border border-oa-border bg-oa-light/50 text-sm text-oa-navy placeholder-oa-muted/50 focus:outline-none focus:ring-2 focus:ring-oa-blue/30 focus:border-oa-blue focus:bg-white transition-all duration-200" placeholder="jane@company.com" />
+              </div>
+            </div>
+            <div>
+              <label for="company" class="block text-xs font-semibold text-oa-navy mb-1.5">Company <span class="text-red-400">*</span></label>
+              <input id="company" type="text" autocomplete="organization" required class="w-full px-4 py-3 rounded-xl border border-oa-border bg-oa-light/50 text-sm text-oa-navy placeholder-oa-muted/50 focus:outline-none focus:ring-2 focus:ring-oa-blue/30 focus:border-oa-blue focus:bg-white transition-all duration-200" placeholder="Acme Corporation" />
+            </div>
+            <div>
+              <label for="audience" class="block text-xs font-semibold text-oa-navy mb-1.5">Tell us about your target audience</label>
+              <textarea id="audience" rows="4" class="w-full px-4 py-3 rounded-xl border border-oa-border bg-oa-light/50 text-sm text-oa-navy placeholder-oa-muted/50 focus:outline-none focus:ring-2 focus:ring-oa-blue/30 focus:border-oa-blue focus:bg-white transition-all duration-200 resize-none" placeholder="Describe your ideal audience segment, campaign goals, target markets…"></textarea>
+            </div>
+            <div class="pt-1">
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-oa-navy text-white font-semibold text-sm shadow-md hover:bg-oa-blue hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200">Request a Tailored Data Plan</button>
+              <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-oa-muted font-medium">
+                <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>100% Privacy Safe</span>
+                <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>GDPR &amp; CCPA Compliant</span>
+                <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-green-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0-10.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.764c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.764h-.152c-3.196 0-6.1-1.249-8.25-3.286Zm0 13.036h.008v.008H12v-.008Z"/></svg>Secure Submission</span>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="lg:w-80 bg-oa-light border-t lg:border-t-0 lg:border-l border-oa-border p-8 lg:p-10 flex flex-col gap-7">
+          <div>
+            <h4 class="font-black text-oa-navy text-base mb-1">What you get:</h4>
+            <p class="text-xs text-oa-muted leading-relaxed">A named specialist will review your setup and prepare a custom proposal.</p>
+          </div>
+          <div class="space-y-5">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-white border border-oa-border flex items-center justify-center flex-shrink-0 shadow-sm"><svg class="w-4 h-4 text-oa-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5"/></svg></div>
+              <div><p class="text-xs font-bold text-oa-navy">Free Data Audit</p><p class="text-xs text-oa-muted leading-relaxed mt-0.5">We analyse your current audience setup and identify gaps at no cost.</p></div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-white border border-oa-border flex items-center justify-center flex-shrink-0 shadow-sm"><svg class="w-4 h-4 text-oa-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></div>
+              <div><p class="text-xs font-bold text-oa-navy">Dedicated Expert</p><p class="text-xs text-oa-muted leading-relaxed mt-0.5">A named specialist who understands your business — not a ticket queue.</p></div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-lg bg-white border border-oa-border flex items-center justify-center flex-shrink-0 shadow-sm"><svg class="w-4 h-4 text-oa-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div>
+              <div><p class="text-xs font-bold text-oa-navy">48-Hour Response</p><p class="text-xs text-oa-muted leading-relaxed mt-0.5">Tailored proposal within two business days, guaranteed.</p></div>
+            </div>
+          </div>
+          <div class="mt-auto rounded-2xl overflow-hidden border border-oa-border aspect-[4/3] relative bg-gradient-to-br from-oa-light to-blue-100 flex items-center justify-center">
+            <div class="text-center p-4">
+              <svg class="w-10 h-10 text-oa-blue/30 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
+              <p class="text-[11px] text-oa-muted/70 font-medium">[Office / Team photo placeholder]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-oa-navy text-slate-400">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-12 pb-8">
+    <div class="flex flex-col md:flex-row justify-between gap-10">
+      <div class="max-w-xs">
+        <a href="#" class="flex items-center gap-0.5 mb-4 select-none">
+          <span class="text-2xl font-black text-oa-sky leading-none" style="letter-spacing:-1px">〈</span>
+          <span class="text-xl font-extrabold text-white tracking-tight">OnAudience</span>
         </a>
         <p class="text-sm leading-relaxed">Pure data intelligence for the world's most demanding AdTech platforms.</p>
+        <div class="mt-4 flex gap-3">
+          <span class="flex items-center gap-1 text-xs bg-white/5 rounded-lg px-2.5 py-1.5 border border-white/10"><svg class="w-3 h-3 text-oa-sky" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>GDPR</span>
+          <span class="flex items-center gap-1 text-xs bg-white/5 rounded-lg px-2.5 py-1.5 border border-white/10"><svg class="w-3 h-3 text-oa-sky" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>IAB TCF</span>
+        </div>
       </div>
-
-      <!-- Links -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 text-sm">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
         <div>
-          <p class="text-white font-semibold mb-3 text-xs uppercase tracking-widest">Solutions</p>
+          <p class="text-white font-semibold mb-3 text-[11px] uppercase tracking-widest">Solutions</p>
           <ul class="space-y-2">
-            <li><a href="#" class="hover:text-white transition-colors">Audience Segments</a></li>
-            <li><a href="#" class="hover:text-white transition-colors">Data Audit</a></li>
-            <li><a href="#" class="hover:text-white transition-colors">Custom Data</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">Audience Segments</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">Data Audit</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">Custom Data</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">API Access</a></li>
           </ul>
         </div>
         <div>
-          <p class="text-white font-semibold mb-3 text-xs uppercase tracking-widest">Company</p>
+          <p class="text-white font-semibold mb-3 text-[11px] uppercase tracking-widest">Company</p>
           <ul class="space-y-2">
-            <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
-            <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
-            <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">About Us</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">Careers</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">Blog</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">Press</a></li>
           </ul>
         </div>
         <div>
-          <p class="text-white font-semibold mb-3 text-xs uppercase tracking-widest">Legal</p>
+          <p class="text-white font-semibold mb-3 text-[11px] uppercase tracking-widest">Legal</p>
           <ul class="space-y-2">
-            <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
-            <li><a href="#" class="hover:text-white transition-colors">GDPR</a></li>
-            <li><a href="#" class="hover:text-white transition-colors">Cookie Policy</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">GDPR</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">Cookie Policy</a></li>
+            <li><a href="#" class="hover:text-white transition-colors text-xs">Terms of Service</a></li>
           </ul>
         </div>
       </div>
     </div>
-
     <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <p>&copy; 2026 OnAudience. All rights reserved.</p>
-      <div class="flex gap-4">
-        <span class="flex items-center gap-1">
-          <svg class="w-3 h-3 text-green-400" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>
-          All systems operational
-        </span>
-      </div>
+      <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span><span>All systems operational</span></div>
     </div>
   </div>
 </footer>
 
-
-<!-- ═══════════════════════════════════════════════════════════════
-     JS: mobile menu toggle
-════════════════════════════════════════════════════════════════ -->
 <script>
   document.getElementById('menu-btn').addEventListener('click', function () {
-    const menu = document.getElementById('mobile-menu');
-    menu.classList.toggle('hidden');
+    document.getElementById('mobile-menu').classList.toggle('hidden');
   });
-
-  // Close mobile menu when a link is clicked
   document.querySelectorAll('#mobile-menu a').forEach(link => {
-    link.addEventListener('click', () => {
-      document.getElementById('mobile-menu').classList.add('hidden');
-    });
+    link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
   });
 </script>
 
